@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Color Prediction Demo Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: white;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    .container {
+      max-width: 420px;
+      margin: 30px auto;
+      padding: 20px;
+      background: #1c1c1c;
+      border-radius: 16px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.08);
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .wallet {
+      font-size: 20px;
+      margin: 15px 0;
+    }
+    .timer {
+      font-size: 26px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    .colors {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      padding: 14px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    .red { background: #e53935; color: white; }
+    .green { background: #43a047; color: white; }
+    .blue { background: #1e88e5; color: white; }
+    .bonus {
+      background: #ffb300;
+      color: black;
+      margin-top: 10px;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      min-height: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Color Prediction Demo</h1>
+    <p>Virtual Coins Only</p><div class="wallet">Wallet Balance: <span id="balance">1000</span> Coins</div>
+<div class="timer">Time Left: <span id="time">30</span>s</div>
+
+<div class="colors">
+  <button class="red" onclick="chooseColor('Red')">Red</button>
+  <button class="green" onclick="chooseColor('Green')">Green</button>
+  <button class="blue" onclick="chooseColor('Blue')">Blue</button>
+</div>
+
+<button class="bonus" onclick="claimBonus()">First Deposit Bonus +500</button>
+
+<div class="result" id="result">Choose a color to start!</div>
+
+  </div>  <script>
+    let balance = 1000;
+    let selectedColor = null;
+    let timeLeft = 30;
+    let bonusClaimed = false;
+
+    function updateBalance() {
+      document.getElementById('balance').innerText = balance;
+    }
+
+    function chooseColor(color) {
+      selectedColor = color;
+      document.getElementById('result').innerText = `You selected ${color}`;
+    }
+
+    function claimBonus() {
+      if (!bonusClaimed) {
+        balance += 500;
+        bonusClaimed = true;
+        updateBalance();
+        document.getElementById('result').innerText = 'First Deposit Bonus Added! +500';
+      } else {
+        document.getElementById('result').innerText = 'Bonus already claimed!';
+      }
+    }
+
+    function randomResult() {
+      const colors = ['Red', 'Green', 'Blue'];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function gameRound() {
+      if (selectedColor) {
+        const result = randomResult();
+        if (selectedColor === result) {
+          balance += 200;
+          document.getElementById('result').innerText = `Result: ${result} — You Win +200 Coins!`;
+        } else {
+          balance -= 100;
+          document.getElementById('result').innerText = `Result: ${result} — You Lose -100 Coins!`;
+        }
+        updateBalance();
+        selectedColor = null;
+      } else {
+        document.getElementById('result').innerText = 'No color selected this round.';
+      }
+    }
+
+    setInterval(() => {
+      timeLeft--;
+      document.getElementById('time').innerText = timeLeft;
+
+      if (timeLeft <= 0) {
+        gameRound();
+        timeLeft = 30;
+      }
+    }, 1000);
+  </script></body>
+    </html>
